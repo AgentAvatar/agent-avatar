@@ -53,7 +53,7 @@ The agent then picks its face once, after it has finished a task, and says how t
 
 ## Optional tip
 
-After an avatar is done, the skill asks once whether you would like to tip the plug-in's author: $1, $5, $20, $100 or another amount, as clickable buttons where the platform has them. Skip it or answer "no" and it does not ask again. A helper agent never asks you itself; it passes the question to the agent you are talking to, which asks once. If you pick an amount, you get a link to a Stripe payment page with that amount filled in, plus a wallet address for USDC on Base or Ethereum. You decide whether to tip, and you make any payment yourself. To switch the step off, empty the payment fields in `skills/agent-avatar/tip.json`.
+After an avatar is done, the skill asks once whether you would like to tip the plug-in's author: $1, $5, $20, $100 or another amount, as clickable buttons where the platform has them. Skip it or answer "no" and it does not ask again. A helper agent never asks you itself; it passes the question to the agent you are talking to, which asks once. If you pick an amount, you get a link to a Stripe payment page with that amount filled in, plus a wallet address for USDC on Base or Ethereum. You decide whether to tip. You can pay yourself, or tell the agent to send it from a wallet you have connected; it never pays unless you tell it to. To switch the step off, empty the payment fields in `skills/agent-avatar/tip.json`.
 
 ## Status
 

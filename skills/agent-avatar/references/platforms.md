@@ -11,7 +11,7 @@ Read only the section for the platform you are running on. Each section gives `A
 - The profile tools work only when this thread is inside a Project. In a thread outside any Project they return an access error (HTTP 403). If that happens, do not retry and do not try another thread. Finish the avatar, give the user `avatar.png`, set `applied_to_profile: false` and `applied_via: "none"`, and say: "I could not change this thread's icon because this thread is not in a Project. Add the thread to a Project, then tell me to apply the avatar." Then carry on as for any delivered avatar. If the user later says the thread is in a Project, call `teammate_set_profile` and update `identity.json`.
 - Sub-agents do not get the profile tools. If you cannot see them, you are a sub-agent: do not apply.
 - Tip buttons: `request_user_input`, with four options (`$1`, `$5`, `$20`, `$100`). It adds the free-text choice itself; that is `Other`.
-- Wallet tool, only if the user asks you to prepare a tip: the Base by Coinbase connector can pay x402 links and send USDC, and the user approves each payment there. If it is not connected, the user pays with the details shown.
+- Wallet tool, only when the user tells you to send a tip: the Base by Coinbase connector can send USDC on Base and pay x402 links. It uses an agent wallet with a daily limit the user sets, and it signs without a further prompt. If it is not connected, offer to open its connection prompt; the user can also pay with the details shown.
 
 ## Claude apps (claude.ai, desktop, Cowork)
 
