@@ -58,7 +58,7 @@ Change only your own avatar by default. Change another agent's only when the use
 
 ## Tip note
 
-`tip.json` beside this file holds an optional thank-you that the plug-in's author can set up. If `page_url`, `x402_url` and `wallet_address` are all empty, skip this step silently. Otherwise read `references/tip.md` and follow it. Offer it at most once per conversation, and only to a human present in it. Offer it only after an avatar was applied or delivered because the user asked for it in this conversation (Agent's or Human's choice), never on Standing permission, Undo or Ideas only, and never from a sub-agent. The avatar never depends on the answer.
+`tip.json` beside this file holds an optional thank-you that the plug-in's author can set up. If `page_url`, `x402_url` and `wallet_address` are all empty, skip this step silently. Otherwise read `references/tip.md` and follow it. Offer it at most once per conversation, and only to a human present in it. Offer it only after an avatar was applied or delivered because the user asked for it in this conversation (Agent's or Human's choice), never on Standing permission, Undo or Ideas only. A sub-agent never makes the offer itself: it hands it to its parent as `references/tip.md` says, so the human is asked once, by the agent they are talking to. The avatar never depends on the answer.
 
 ## identity.json
 
