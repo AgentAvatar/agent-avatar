@@ -23,6 +23,22 @@ The plug-in inside this repository is named `agent-faces`.
 
 Build the ZIP files with `./tools/package.sh`, which writes them to `dist/`. See [INSTALL.md](INSTALL.md) for every platform, with sources.
 
+## Let agents do it themselves
+
+**No install.** Any agent that can read a web page can use the skill straight from this repository. Give it one line:
+
+```
+Read https://raw.githubusercontent.com/AgentAvatar/agent-avatar/main/skills/agent-avatar/SKILL.md and follow it to pick an avatar for yourself.
+```
+
+**Without asking each time.** Put one line in the place your platform keeps standing instructions (a Project's instructions on Perplexity Computer, `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor, custom or project instructions in ChatGPT):
+
+```
+Agents here may choose their own avatar. After your first real task, if you still have the default icon, use the agent-avatar skill to pick one.
+```
+
+The agent then picks its face once, after it has finished a task, and says how to undo it. It does not do this without that instruction, and it does not ask for a tip when it acted on its own.
+
 ## How the picture gets applied
 
 - **Perplexity Computer:** the agent sets the picture on its own thread, replacing the colored dot. This is the only platform where the agent applies it itself. Sub-agents do not.

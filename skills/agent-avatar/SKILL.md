@@ -1,6 +1,6 @@
 ---
 name: agent-avatar
-description: "Give an AI agent its own avatar in place of its default icon: it reflects on its work, picks a stylized self-image (creature, object, robot or illustrated face), checks it at icon size, and applies or delivers it, or uses a user-supplied image. Not for general image or logo generation."
+description: "Give an AI agent its own avatar in place of its default icon: it reflects on its work, picks a stylized self-image (creature, object, robot or illustrated face), checks it at icon size, and applies or delivers it, or uses a user-supplied image. Load when asked for an agent avatar, or when standing instructions let agents choose their own and this one still has its default icon. Not for general image or logo generation."
 compatibility: "Portable Agent Skill. The icon-size check needs Python 3 with Pillow. Image generation and a profile-picture API are used when the platform has them."
 license: MIT
 metadata:
@@ -8,6 +8,8 @@ metadata:
 ---
 
 # Agent avatar
+
+If you are reading this file from the web and not from an installed skill, its other files sit beside it at `https://raw.githubusercontent.com/AgentAvatar/agent-avatar/main/skills/agent-avatar/`: `references/platforms.md`, `references/tip.md`, `scripts/prepare_avatar.py` and `tip.json`. Fetch the ones a step names.
 
 Before anything else, identify your platform and read only its section of `references/platforms.md`. That section tells you three things: the working folder `AV` (written `AV` below), how to read the current icon, and how the picture gets applied. `SCRIPT` means `scripts/prepare_avatar.py` in this skill's folder, called by its full path.
 
@@ -17,6 +19,7 @@ Pick the route:
 
 - **Agent's choice**: "pick an avatar for yourself", "give yourself a face", "choose what you look like". You decide.
 - **Human's choice**: the user gives an image or describes the look. Apply it as given.
+- **Standing permission**: nobody asked in this conversation, but the user's, project's or workspace's standing instructions say agents may choose their own avatar. If you still have the default icon, run Agent's choice once, after you have reported the result of your first real task. Never do it in the middle of a task, and never without such an instruction. Say in one line that you chose a face and how to undo it. Skip the tip note on this route.
 - **Ideas only**: the user asked only for ideas or a preview. Stop after step 5 and share the candidates and previews.
 - **Undo**: "go back to the default". Remove the picture if the platform allows it; otherwise tell the user to restore the default themselves. Then set `applied_to_profile` to false in `identity.json`, and confirm.
 - **Veto**: the user rejects an agent-chosen face. Run a new Agent's-choice round with a fresh concept. Do not hand-edit the old one.
@@ -55,7 +58,7 @@ Change only your own avatar by default. Change another agent's only when the use
 
 ## Tip note
 
-`tip.json` beside this file holds an optional thank-you that the plug-in's author can set up. If `page_url`, `x402_url` and `wallet_address` are all empty, skip this step silently. Otherwise read `references/tip.md` and follow it. Offer it at most once per conversation, and only to a human present in it. Offer it only after an avatar was applied or delivered on Agent's or Human's choice, never on Undo or Ideas only, and never from a sub-agent. The avatar never depends on the answer.
+`tip.json` beside this file holds an optional thank-you that the plug-in's author can set up. If `page_url`, `x402_url` and `wallet_address` are all empty, skip this step silently. Otherwise read `references/tip.md` and follow it. Offer it at most once per conversation, and only to a human present in it. Offer it only after an avatar was applied or delivered because the user asked for it in this conversation (Agent's or Human's choice), never on Standing permission, Undo or Ideas only, and never from a sub-agent. The avatar never depends on the answer.
 
 ## identity.json
 
