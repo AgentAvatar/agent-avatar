@@ -48,4 +48,4 @@ After an avatar is done, the skill asks once whether you would like to tip the p
 
 Requirements: Python 3 with Pillow for the icon-size check. The skill still works without them; it then skips the check and says so.
 
-License: not yet chosen.
+License: MIT. See [LICENSE](LICENSE).

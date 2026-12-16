@@ -2,6 +2,7 @@
 name: agent-avatar
 description: "Give an AI agent its own avatar in place of its default icon: it reflects on its work, picks a stylized self-image (creature, object, robot or illustrated face), checks it at icon size, and applies or delivers it, or uses a user-supplied image. Not for general image or logo generation."
 compatibility: "Portable Agent Skill. The icon-size check needs Python 3 with Pillow. Image generation and a profile-picture API are used when the platform has them."
+license: MIT
 metadata:
   version: '2.0'
 ---

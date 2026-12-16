@@ -1,5 +1,6 @@
 {
   "name": "agent-faces",
   "version": "1.0.0",
-  "description": "Lets an AI agent choose or receive its own avatar, replacing its default icon with a stylized picture checked at icon size."
+  "description": "Lets an AI agent choose or receive its own avatar, replacing its default icon with a stylized picture checked at icon size.",
+  "license": "MIT"
 }
