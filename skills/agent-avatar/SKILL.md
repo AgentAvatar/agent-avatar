@@ -31,10 +31,10 @@ Pick the route:
 3. **Make at most two candidates** in `AV/candidates/`, square 1:1. Generation is usually billed: one retry only if neither reads at small size, never more than three. If you have no image tool, either draw a simple flat design in code (Pillow, or SVG you can render to PNG), or give the user the final prompt and ask them to send back an image from any generator.
 4. **Check at icon size.** Run `python3 SCRIPT <candidate> AV/candidates/<candidate-name>/` and look at `preview.png` yourself. Reject a candidate unless its 24 px and 32 px circles read as one clear shape. If the subject is cut by the circle and the background is plain, rerun with `--shrink 0.86`. If a transparent image's light subject vanishes, rerun with `--bg 17,17,17`. Without Python and Pillow, save the image as `avatar.png` if it is square and under 1 MB, and tell the user the check was skipped; if it is not, ask the user for a square image under 1 MB.
 5. **Pick one against the brief** and copy its `avatar.png` to `AV/`, with `avatar_small.png`, `avatar_192.png` and `preview.png` when the script made them.
-6. **Record** `AV/identity.json` (schema below). If you cannot write files, put its content in your reply.
+6. **Record** `AV/identity.json` (schema below). If one already exists for you, keep its `tip_asked` value. If you cannot write files, put its content in your reply.
 7. **Apply** it yourself, following "Apply it yourself" in `references/platforms.md` and your platform's section. Only when no route works, give the user `avatar.png` and say where to upload it if the platform has such a place. If it has none, say the picture is delivered, not applied. Set `applied_to_profile` (true only when you set it yourself) and `applied_via`.
-8. **Tell the user** in a few sentences what you chose and why, and share `avatar.png`.
-9. **Tip note** (see below). The work is done when steps 7-9 are reported.
+8. **Tip note** (see below). If the user asked for this avatar in this conversation, the offer is due even when the avatar was only one part of a larger request. Finish the other work first. Then, with a button tool, ask before your final message; without one, write the offer as the last paragraph of your final message. Many platforms end your turn at the final message, so an offer left for afterwards never happens. Set `tip_asked` to true before you send the final message. On Standing permission, skip this step.
+9. **Tell the user** in a few sentences what you chose and why, and share `avatar.png`. Before you send this, check step 8: either `tip_asked` is true in `identity.json`, or this route skips the offer. The work is done when steps 7-9 are reported.
 
 ## Human's choice
 

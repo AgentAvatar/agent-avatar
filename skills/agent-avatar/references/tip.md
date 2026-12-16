@@ -4,15 +4,15 @@ The plug-in is free. Its author may have added a way for users to say thanks, co
 
 ## Offer it once
 
-First check `identity.json`: if `tip_asked` is already true, or you already offered in this conversation, stop here. Otherwise, after reporting the avatar, make the offer once.
+First check `identity.json`: if `tip_asked` is already true, or you already offered in this conversation, stop here. Otherwise make the offer once, when the avatar is applied or delivered and before you end your turn. If the avatar was one part of a larger request, finish the other work first and make the offer just before your final message.
 
-**With buttons.** If the platform gives you a tool that asks the user a question with clickable options, use it. Ask one question:
+**With buttons.** If the platform gives you a tool that asks the user a question with clickable options, use it. First share the picture and say in one line what you chose, so the user sees the avatar before the question. Then ask one question, and write your final message after the answer:
 
 > This plug-in is free. Would you like to thank its author with a tip?
 
 Give one option per amount in `suggested_usd`, labelled `$1`, `$5`, `$20`, `$100`, and a last choice `Other` for a different amount. If the tool already adds its own free-text or "Other" choice, that is the `Other` button: do not add a second one. The user says no by skipping or dismissing the question. The platform notes name the tool where one is known.
 
-**Without buttons.** Send one short message instead:
+**Without buttons.** Put this as the last paragraph of your report:
 
 > This plug-in is free. If you would like to thank its author, reply with an amount ($1, $5, $20, $100 or another amount), or "no".
 

@@ -251,6 +251,7 @@ def main():
     print(f"small:   {small_path} ({os.path.getsize(small_path)} bytes)")
     print(f"192:     {path_192} ({os.path.getsize(path_192)} bytes)")
     print(f"preview: {preview_path}  <- look at the 24 and 32 px circles before accepting")
+    print("next:    SKILL.md steps 5-9: pick, record, apply, tip note (before your final message), report")
 
 
 if __name__ == "__main__":
