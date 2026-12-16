@@ -1,0 +1,14 @@
+{
+  "name": "agent-faces",
+  "description": "The agent-faces plug-in: one skill, agent-avatar.",
+  "owner": {
+    "name": "Gregory Starikovsky"
+  },
+  "plugins": [
+    {
+      "name": "agent-faces",
+      "source": "./",
+      "description": "Lets an AI agent choose or receive its own avatar, replacing its default icon with a stylized picture checked at icon size."
+    }
+  ]
+}

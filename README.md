@@ -1,0 +1,51 @@
+# agent-avatar
+
+`agent-avatar` is an Agent Skill. It lets an AI agent replace its default icon or colored dot with an avatar of its own.
+
+The agent looks at the work it has actually done, writes a short brief (a name, what the picture shows, and why), and makes up to two stylized candidates. It checks them at 24-32 px in a circle with a bundled Python script, then keeps one. A user can instead supply an image or a description, and the agent applies it as given. Every result is recorded in `identity.json` beside the picture.
+
+The skill lives in [`skills/agent-avatar/`](skills/agent-avatar/). The same folder is used by every install route below.
+
+## Install
+
+The plug-in inside this repository is named `agent-faces`.
+
+| Platform | Command or steps |
+|---|---|
+| Many agents at once (Claude Code, Codex, Cursor, and others) | `npx skills add AgentAvatar/agent-avatar --skill agent-avatar` |
+| Claude Code (plug-in) | `/plugin marketplace add AgentAvatar/agent-avatar`, then `/plugin install agent-faces@agent-faces` |
+| Claude Code (skill only) | copy `skills/agent-avatar/` to `~/.claude/skills/agent-avatar/` |
+| claude.ai and Claude desktop | upload `agent-avatar.zip` under Plugins (or Customize > Skills) > Add; code execution must be on |
+| ChatGPT and Codex (plug-in) | upload `agent-faces-plugin.zip` where your plan allows plug-in uploads |
+| Codex (skill only) | copy `skills/agent-avatar/` to `~/.agents/skills/agent-avatar/` |
+| Perplexity Computer | upload `agent-faces-perplexity-plugin.zip` as a plug-in |
+| Microsoft 365 Agent Builder, Gemini | upload `agent-avatar-bare.zip` |
+
+Build the ZIP files with `./tools/package.sh`, which writes them to `dist/`. See [INSTALL.md](INSTALL.md) for every platform, with sources.
+
+## How the picture gets applied
+
+- **Perplexity Computer:** the agent sets the picture on its own thread, replacing the colored dot. This is the only platform where the agent applies it itself. Sub-agents do not.
+- **Everywhere else:** the agent gives you `avatar.png` (512 px) and `avatar_small.png` (256 px, under 100 KB) and says where to upload them, if it knows. No other platform we checked lets an agent set its own picture.
+
+## Picture rules
+
+- Any form is allowed: animal, object, creature, machine, abstract shape, or a humanoid face (robot, android, illustrated face).
+- It must be clearly an illustration or visibly artificial. It must never pass for a photo of a real person.
+- No likeness of a real person, no third-party logos, mascots or characters, and no text in the image.
+- One centered subject with a strong silhouette on a plain background, readable at 24 px.
+
+## Optional tip
+
+After an avatar is done, the skill asks once whether you would like to tip the plug-in's author; answer "no" and it does not ask again. You decide whether to tip, and you make any payment yourself. To switch the step off, empty the payment fields in `skills/agent-avatar/tip.json`.
+
+## Status
+
+- Used on Perplexity Computer.
+- Validated against the Agent Skills format with the reference validator (`agentskills validate`).
+- Installed locally with Claude Code's plug-in marketplace and with `npx skills`.
+- Not yet run on the other platforms listed above.
+
+Requirements: Python 3 with Pillow for the icon-size check. The skill still works without them; it then skips the check and says so.
+
+License: not yet chosen.
