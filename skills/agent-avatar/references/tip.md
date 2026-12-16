@@ -20,9 +20,9 @@ Then set `"tip_asked": true` in `identity.json`. If the user picks `Other` witho
 
 ## If the user chooses an amount
 
-Show the recipient (`author`, or "the plug-in author" if empty), the amount and the `asset`. Then list each option whose field is filled in `tip.json`, with the values copied exactly:
+Show the recipient (`author`, or "the plug-in author" if empty) and the amount. Then list each option whose field is filled in `tip.json`, in this order, with the values copied exactly:
 
-- **Payment page**: `page_url`, opened in a browser. The user pays there with whatever methods the page offers.
+- **Payment page**: `page_url`, given as a link the user can click. If it contains `{amount_cents}`, replace that with the amount in cents (`$1` is `100`, `$20` is `2000`), so the page opens with the amount filled in. The user pays there in US dollars, by card or whatever else the page offers, and can still change the amount. Change nothing else in the link.
 - **x402 link**: `x402_url`, with `{amount}` replaced by the amount if the link contains it. This is for an x402-capable wallet; a browser shows only a "402 Payment Required" reply. If the link has no `{amount}`, it is for a fixed amount: say so.
 - **Direct**: `{amount} {asset}` to the full `wallet_address`, shown in full and never shortened, sent on one of the `networks`. Name every network in the list, in the order given; the author puts the preferred one first. Say that the address is for that asset on those networks only, and that a different asset or network can mean the funds are lost.
 
