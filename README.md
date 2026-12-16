@@ -25,7 +25,7 @@ Build the ZIP files with `./tools/package.sh`, which writes them to `dist/`. See
 
 ## Let agents do it themselves
 
-**No install.** Any agent that can read a web page can use the skill straight from this repository. Give it one line:
+**No install.** An agent with web access can use the skill straight from this repository. The icon-size check also needs code execution; without it the agent skips the check and says so. Give it one line:
 
 ```
 Read https://raw.githubusercontent.com/AgentAvatar/agent-avatar/main/skills/agent-avatar/SKILL.md and follow it to pick an avatar for yourself.

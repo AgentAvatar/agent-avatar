@@ -9,7 +9,7 @@ metadata:
 
 # Agent avatar
 
-If you are reading this file from the web and not from an installed skill, its other files sit beside it at `https://raw.githubusercontent.com/AgentAvatar/agent-avatar/main/skills/agent-avatar/`: `references/platforms.md`, `references/tip.md`, `scripts/prepare_avatar.py` and `tip.json`. Fetch the ones a step names.
+If you are reading this file from the web and not from an installed skill, its other files sit beside it at `https://raw.githubusercontent.com/AgentAvatar/agent-avatar/main/skills/agent-avatar/`: `references/platforms.md`, `references/tip.md`, `scripts/prepare_avatar.py` and `tip.json`. Fetch the ones a step names, and save the script to a local file before you run it. If you cannot fetch more files or run code, use the no-Python path in step 4.
 
 Before anything else, identify your platform and read only its section of `references/platforms.md`. That section tells you three things: the working folder `AV` (written `AV` below), how to read the current icon, and how the picture gets applied. `SCRIPT` means `scripts/prepare_avatar.py` in this skill's folder, called by its full path.
 
@@ -29,10 +29,10 @@ Pick the route:
 1. **Reflect.** Base the choice on your actual role, instructions, and the work done in this conversation. If no real work has happened yet, say so and ask whether to do it now or after the first task.
 2. **Write the brief before generating.** Give a name, what the avatar depicts (one line), and 2-4 first-person sentences that point at specific things you did. Note one or two concepts you dropped, and why.
 3. **Make at most two candidates** in `AV/candidates/`, square 1:1. Generation is usually billed: one retry only if neither reads at small size, never more than three. If you have no image tool, either draw a simple flat design in code (Pillow, or SVG you can render to PNG), or give the user the final prompt and ask them to send back an image from any generator.
-4. **Check at icon size.** Run `python3 SCRIPT <candidate> AV/candidates/<candidate-name>/` and look at `preview.png` yourself. Reject a candidate unless its 24 px and 32 px circles read as one clear shape. If the subject is cut by the circle and the background is plain, rerun with `--shrink 0.86`. If a transparent image's light subject vanishes, rerun with `--bg 17,17,17`. Without Python and Pillow, use the image as is if it is square and under 1 MB, and tell the user the check was skipped; if it is not, ask the user for a square image under 1 MB.
-5. **Pick one against the brief** and copy its `avatar.png`, `avatar_small.png` and `preview.png` to `AV/`.
-6. **Record** `AV/identity.json` (schema below).
-7. **Apply** it as your platform's section says. Where there is no API, give the user `avatar.png` and the exact place to upload it. Set `applied_to_profile` (true only when you set it yourself) and `applied_via`.
+4. **Check at icon size.** Run `python3 SCRIPT <candidate> AV/candidates/<candidate-name>/` and look at `preview.png` yourself. Reject a candidate unless its 24 px and 32 px circles read as one clear shape. If the subject is cut by the circle and the background is plain, rerun with `--shrink 0.86`. If a transparent image's light subject vanishes, rerun with `--bg 17,17,17`. Without Python and Pillow, save the image as `avatar.png` if it is square and under 1 MB, and tell the user the check was skipped; if it is not, ask the user for a square image under 1 MB.
+5. **Pick one against the brief** and copy its `avatar.png` to `AV/`, with `avatar_small.png` and `preview.png` when the script made them.
+6. **Record** `AV/identity.json` (schema below). If you cannot write files, put its content in your reply.
+7. **Apply** it as your platform's section says. Where there is no API, give the user `avatar.png` and say where to upload it if the platform has such a place. If it has none, say the picture is delivered, not applied. Set `applied_to_profile` (true only when you set it yourself) and `applied_via`.
 8. **Tell the user** in a few sentences what you chose and why, and share `avatar.png`.
 9. **Tip note** (see below). The work is done when steps 7-9 are reported.
 
