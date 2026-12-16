@@ -13,6 +13,8 @@ Writes into <output_dir>:
   avatar.png   square and opaque, 512 px (448 or 384 px if needed to stay under
                1 MB, the profile-picture upload limit)
   avatar_small.png  256 px, under 100 KB, for platforms with small icon limits
+  avatar_192.png    192 px, under 72 KB, for Microsoft Copilot Studio and
+                    Microsoft 365 Agent Builder
   preview.png  the avatar cropped to a circle at 24/32/48/96/192 px on light
                and dark backgrounds, to check it still reads at "dot" size
 Warns (does not fail) when the input is under 256 px on its short side or the
@@ -29,6 +31,7 @@ except ImportError:
 
 LIMIT = 1_000_000
 SMALL_LIMIT = 100_000
+LIMIT_192 = 72_000
 SIZES = [24, 32, 48, 96, 192]
 
 
@@ -141,15 +144,15 @@ def save_under_limit(img, path):
     raise SystemExit("could not get avatar under 1 MB")
 
 
-def save_small(img, path):
-    for side in (256, 192, 128):
+def save_small(img, path, sides=(256, 192, 128), limit=SMALL_LIMIT):
+    for side in sides:
         out = img.resize((side, side), Image.LANCZOS)
         for candidate in (out, out.quantize(colors=256, method=Image.Quantize.MEDIANCUT),
                           out.quantize(colors=64, method=Image.Quantize.MEDIANCUT)):
             candidate.save(path, optimize=True)
-            if os.path.getsize(path) < SMALL_LIMIT:
+            if os.path.getsize(path) < limit:
                 return
-    raise SystemExit("could not get avatar_small.png under 100 KB")
+    raise SystemExit(f"could not get {os.path.basename(path)} under {limit // 1000} KB")
 
 
 def circle(img, size):
@@ -217,10 +220,13 @@ def main():
     final = save_under_limit(img, avatar_path)
     small_path = os.path.join(a.output_dir, "avatar_small.png")
     save_small(final, small_path)
+    path_192 = os.path.join(a.output_dir, "avatar_192.png")
+    save_small(final, path_192, sides=(192,), limit=LIMIT_192)
     preview_path = os.path.join(a.output_dir, "preview.png")
     preview(final, preview_path)
     print(f"avatar:  {avatar_path} ({final.size[0]}px, {os.path.getsize(avatar_path)} bytes)")
     print(f"small:   {small_path} ({os.path.getsize(small_path)} bytes)")
+    print(f"192:     {path_192} ({os.path.getsize(path_192)} bytes)")
     print(f"preview: {preview_path}  <- look at the 24 and 32 px circles before accepting")
 
 

@@ -7,6 +7,7 @@ Read only the section for the platform you are running on. Each section gives `A
 - `AV` = `/home/user/workspace/avatars/<slug>/`, where `<slug>` is a short lowercase id for this thread.
 - Read the current icon with `teammate_get_profile({})` (no `context_uuid` means this thread). If `image_url` is set, a custom picture is already in place. Otherwise use the stem of `avatar_url`, e.g. `circle-turquoise`.
 - Apply with `teammate_set_profile({image_path: "AV/avatar.png"})`, then set `applied_via: "api"`. Undo with `teammate_set_profile({image_path: ""})`.
+- The profile picture is always a still. An animated GIF or WebP is accepted but only its first frame is kept. If the user wants motion, apply a still `avatar.png` and deliver the animation as a separate file.
 - Another thread or Teammate: pass its `context_uuid` from the user, a session URL, or `teammate_resolve`. A lookup that is not `found` means asking for the session URL.
 - The profile tools work only when this thread is inside a Project. In a thread outside any Project they return an access error (HTTP 403). If that happens, do not retry and do not try another thread. Finish the avatar, give the user `avatar.png`, set `applied_to_profile: false` and `applied_via: "none"`, and say: "I could not change this thread's icon because this thread is not in a Project. Add the thread to a Project, then tell me to apply the avatar." Then carry on as for any delivered avatar. If the user later says the thread is in a Project, call `teammate_set_profile` and update `identity.json`.
 - Sub-agents do not get the profile tools. If you cannot see them, you are a sub-agent: do not apply.
@@ -41,12 +42,20 @@ Read only the section for the platform you are running on. Each section gives `A
 
 - `AV` = `avatars/<slug>/` in any writable working folder.
 - None of these lets the agent set its own icon at runtime. Deliver the file and tell the user where to upload it:
-  - Microsoft 365 Agent Builder: Configure, then the icon pencil, then Upload (`avatar.png`).
-  - Copilot Studio: the agent's icon, a PNG under 100 KB, so use `avatar_small.png`.
+  - Microsoft 365 Agent Builder: Configure, then the icon pencil, then Upload (`avatar_192.png`; PNG, up to 192 x 192 px).
+  - Copilot Studio: the agent's icon (`avatar_192.png`; Microsoft's pages give PNG under 72 KB and at most 192 x 192 px).
   - Gemini Enterprise ADK agents: the developer sets the icon when registering the agent.
   - Gemini Apps: skills run offline Python only. If Pillow is missing, use step 4's no-Python path.
   - Cursor (Grok Bot): Avatar, then Upload.
 - If you do not know where the upload goes, say so and give the file.
+
+## Telegram, Discord and Slack bots
+
+- Apply only if you already have a tool, or bot credentials your operator gave you, for this purpose. Never ask for, read from disk, or print a bot token, and never ask the user to paste one into chat.
+- Telegram: call `setMyProfilePhoto` with an `InputProfilePhotoStatic`. It takes JPG only, uploaded as a new file (multipart, `attach://<name>`), so convert `avatar.png` to JPG first. Undo with `removeMyProfilePhoto`.
+- Discord: `PATCH /users/@me` with `avatar` set to a data URI, e.g. `data:image/png;base64,...` (PNG, JPG or GIF). Undo by sending `avatar: null` (the field is nullable).
+- Slack: a bot cannot change its app icon by API. With the `chat:write.customize` scope, pass `icon_url` (a publicly reachable image URL) and `username` on each `chat.postMessage`. Undo by leaving them out. The permanent icon is set by a person in the app's settings.
+- After applying, set `applied_to_profile: true` and `applied_via: "api"`. If you cannot apply, deliver `avatar.png`, tell the user they can set it in the bot's or app's settings on that platform, and set `applied_via: "none"`.
 
 ## Anywhere else
 
