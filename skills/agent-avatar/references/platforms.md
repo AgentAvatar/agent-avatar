@@ -9,6 +9,7 @@ Read only the section for the platform you are running on. Each section gives `A
 - Apply with `teammate_set_profile({image_path: "AV/avatar.png"})`, then set `applied_via: "api"`. Undo with `teammate_set_profile({image_path: ""})`.
 - Another thread or Teammate: pass its `context_uuid` from the user, a session URL, or `teammate_resolve`. A lookup that is not `found` means asking for the session URL.
 - Sub-agents do not get the profile tools. If you cannot see them, you are a sub-agent: do not apply.
+- Tip buttons: `request_user_input`, with four options (`$1`, `$5`, `$20`, `$100`). It adds the free-text choice itself; that is `Other`.
 - Wallet tool, only if the user asks you to prepare a tip: the Base by Coinbase connector can pay x402 links and send USDC, and the user approves each payment there. If it is not connected, the user pays with the details shown.
 
 ## Claude apps (claude.ai, desktop, Cowork)
@@ -22,6 +23,7 @@ Read only the section for the platform you are running on. Each section gives `A
 - `AV` = `avatars/<slug>/` in the current working directory. Install Pillow with `pip install pillow` if the script reports it missing, and only with the user's approval when permissions ask.
 - There is no picture slot. A subagent file's `color` field accepts only `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink` or `cyan`. Change it only if the user asks, and say that it is a color, not the picture.
 - Deliver `avatar.png` and give its path.
+- Tip buttons: `AskUserQuestion`, with four options (`$1`, `$5`, `$20`, `$100`). It adds an `Other` row itself.
 
 ## Claude API and Agent SDK
 

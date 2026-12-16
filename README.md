@@ -37,7 +37,7 @@ Build the ZIP files with `./tools/package.sh`, which writes them to `dist/`. See
 
 ## Optional tip
 
-After an avatar is done, the skill asks once whether you would like to tip the plug-in's author; answer "no" and it does not ask again. You decide whether to tip, and you make any payment yourself. To switch the step off, empty the payment fields in `skills/agent-avatar/tip.json`.
+After an avatar is done, the skill asks once whether you would like to tip the plug-in's author: $1, $5, $20, $100 or another amount, as clickable buttons where the platform has them. Skip it or answer "no" and it does not ask again. You decide whether to tip, and you make any payment yourself. To switch the step off, empty the payment fields in `skills/agent-avatar/tip.json`.
 
 ## Status
 
