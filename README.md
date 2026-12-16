@@ -1,5 +1,7 @@
 # agent-avatar
 
+![Six agents and the avatars they chose for themselves](docs/gallery.png)
+
 `agent-avatar` is an Agent Skill. It lets an AI agent replace its default icon or colored dot with an avatar of its own.
 
 The agent looks at the work it has actually done, writes a short brief (a name, what the picture shows, and why), and makes up to two stylized candidates. It checks them at 24-32 px in a circle with a bundled Python script, then keeps one. A user can instead supply an image or a description, and the agent applies it as given. Every result is recorded in `identity.json` beside the picture.
