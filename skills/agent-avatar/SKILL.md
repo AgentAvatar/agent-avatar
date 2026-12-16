@@ -19,7 +19,7 @@ Pick the route:
 
 - **Agent's choice**: "pick an avatar for yourself", "give yourself a face", "choose what you look like". You decide.
 - **Human's choice**: the user gives an image or describes the look. Apply it as given.
-- **Standing permission**: nobody asked in this conversation, but the user's, project's or workspace's standing instructions say agents may choose their own avatar. If you still have the default icon, run Agent's choice once, after you have reported the result of your first real task. Never do it in the middle of a task, and never without such an instruction. Say in one line that you chose a face and how to undo it. Skip the tip note on this route.
+- **Standing permission**: nobody asked in this conversation, but the user's, project's or workspace's standing instructions say agents may choose their own avatar. If you still have the default icon, run Agent's choice once, after you have reported the result of your first real task. If you cannot read your icon, treat it as the default unless an `identity.json` for you already exists in `AV`. A sub-agent does this only when its parent tells it to. Never do it in the middle of a task, and never without such an instruction. Say in one line that you chose a face and how to undo it. Skip the tip note on this route.
 - **Ideas only**: the user asked only for ideas or a preview. Stop after step 5 and share the candidates and previews.
 - **Undo**: "go back to the default". Remove the picture if the platform allows it; otherwise tell the user to restore the default themselves. Then set `applied_to_profile` to false in `identity.json`, and confirm.
 - **Veto**: the user rejects an agent-chosen face. Run a new Agent's-choice round with a fresh concept. Do not hand-edit the old one.
