@@ -14,7 +14,8 @@ Writes into <output_dir>:
                1 MB, the profile-picture upload limit)
   avatar_small.png  256 px, under 100 KB, for platforms with small icon limits
   avatar_192.png    192 px, under 72 KB, for Microsoft Copilot Studio and
-                    Microsoft 365 Agent Builder
+                    Microsoft 365 agents; on a plain background the subject is
+                    shrunk to sit inside Microsoft's central 120 px safe area
   preview.png  the avatar cropped to a circle at 24/32/48/96/192 px on light
                and dark backgrounds, to check it still reads at "dot" size
 Warns (does not fail) when the input is under 256 px on its short side or the
@@ -130,6 +131,28 @@ def shrink(img, factor):
     return canvas
 
 
+def fit_safe_area(img, safe=120 / 192):
+    # Microsoft masks the corners of a 192 px icon and asks for the subject to
+    # sit inside the central 120 px. Find the subject as "not the edge color"
+    # and shrink the picture so it fits. Only safe on plain backgrounds.
+    w = img.size[0]
+    strip = _edge_band(img).filter(ImageFilter.GaussianBlur(3))
+    if max(ImageStat.Stat(strip).stddev) > 18:
+        warn("background is not plain; avatar_192.png is not fitted to the 120 px safe area")
+        return img
+    med = tuple(_hist_median(strip.histogram()[i:i + 256]) for i in (0, 256, 512))
+    diff = ImageChops.difference(img.filter(ImageFilter.GaussianBlur(2)), Image.new("RGB", img.size, med))
+    mask = diff.convert("L").point(lambda v: 255 if v > 40 else 0)
+    box = mask.getbbox()
+    if not box:
+        return img
+    c = w / 2
+    extent = 2 * max(c - box[0], box[2] - c, c - box[1], box[3] - c) / w
+    if extent <= safe:
+        return img
+    return shrink(img, max(0.5, safe / extent))
+
+
 def save_under_limit(img, path):
     for side in (512, 448, 384):
         out = img.resize((side, side), Image.LANCZOS)
@@ -221,7 +244,7 @@ def main():
     small_path = os.path.join(a.output_dir, "avatar_small.png")
     save_small(final, small_path)
     path_192 = os.path.join(a.output_dir, "avatar_192.png")
-    save_small(final, path_192, sides=(192,), limit=LIMIT_192)
+    save_small(fit_safe_area(final), path_192, sides=(192,), limit=LIMIT_192)
     preview_path = os.path.join(a.output_dir, "preview.png")
     preview(final, preview_path)
     print(f"avatar:  {avatar_path} ({final.size[0]}px, {os.path.getsize(avatar_path)} bytes)")

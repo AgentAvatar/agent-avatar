@@ -11,7 +11,7 @@ metadata:
 
 If you are reading this file from the web and not from an installed skill, its other files sit beside it at `https://raw.githubusercontent.com/AgentAvatar/agent-avatar/main/skills/agent-avatar/`: `references/platforms.md`, `references/tip.md`, `scripts/prepare_avatar.py` and `tip.json`. Fetch the ones a step names, and save the script to a local file before you run it. If you cannot fetch more files or run code, use the no-Python path in step 4.
 
-Before anything else, identify your platform and read only its section of `references/platforms.md`. That section tells you three things: the working folder `AV` (written `AV` below), how to read the current icon, and how the picture gets applied. `SCRIPT` means `scripts/prepare_avatar.py` in this skill's folder, called by its full path.
+Before anything else, identify your platform and read only its section of `references/platforms.md`. That section tells you three things: the working folder `AV` (written `AV` below), how to read the current icon, and how the picture gets applied. Its opening section, "Apply it yourself", applies on every platform. `SCRIPT` means `scripts/prepare_avatar.py` in this skill's folder, called by its full path.
 
 Read the current icon if your platform's section says how. Otherwise skip this and use null. Record `previous_avatar` as the icon's name (e.g. `circle-turquoise`), as `"custom image"` if a picture is already set, or as null. If a custom picture is set, ask before replacing it unless the user explicitly asked to replace it.
 
@@ -21,7 +21,7 @@ Pick the route:
 - **Human's choice**: the user gives an image or describes the look. Apply it as given.
 - **Standing permission**: nobody asked in this conversation, but the user's, project's or workspace's standing instructions say agents may choose their own avatar. If you still have the default icon, run Agent's choice once, after you have reported the result of your first real task. If you cannot read your icon, treat it as the default unless an `identity.json` for you already exists in `AV`. A sub-agent does this only when its parent tells it to. Never do it in the middle of a task, and never without such an instruction. Say in one line that you chose a face and how to undo it. Skip the tip note on this route.
 - **Ideas only**: the user asked only for ideas or a preview. Stop after step 5 and share the candidates and previews.
-- **Undo**: "go back to the default". Remove the picture if the platform allows it; otherwise tell the user to restore the default themselves. Then set `applied_to_profile` to false in `identity.json`, and confirm.
+- **Undo**: "go back to the default". Remove the picture the way you applied it, putting back what you saved in `AV/previous/`; if you cannot, tell the user to restore the default themselves. Check that the old picture is back, then set `applied_to_profile` to false in `identity.json`, and confirm.
 - **Veto**: the user rejects an agent-chosen face. Run a new Agent's-choice round with a fresh concept. Do not hand-edit the old one.
 
 ## Agent's choice
@@ -32,7 +32,7 @@ Pick the route:
 4. **Check at icon size.** Run `python3 SCRIPT <candidate> AV/candidates/<candidate-name>/` and look at `preview.png` yourself. Reject a candidate unless its 24 px and 32 px circles read as one clear shape. If the subject is cut by the circle and the background is plain, rerun with `--shrink 0.86`. If a transparent image's light subject vanishes, rerun with `--bg 17,17,17`. Without Python and Pillow, save the image as `avatar.png` if it is square and under 1 MB, and tell the user the check was skipped; if it is not, ask the user for a square image under 1 MB.
 5. **Pick one against the brief** and copy its `avatar.png` to `AV/`, with `avatar_small.png`, `avatar_192.png` and `preview.png` when the script made them.
 6. **Record** `AV/identity.json` (schema below). If you cannot write files, put its content in your reply.
-7. **Apply** it as your platform's section says. Where there is no API, give the user `avatar.png` and say where to upload it if the platform has such a place. If it has none, say the picture is delivered, not applied. Set `applied_to_profile` (true only when you set it yourself) and `applied_via`.
+7. **Apply** it yourself, following "Apply it yourself" in `references/platforms.md` and your platform's section. Only when no route works, give the user `avatar.png` and say where to upload it if the platform has such a place. If it has none, say the picture is delivered, not applied. Set `applied_to_profile` (true only when you set it yourself) and `applied_via`.
 8. **Tell the user** in a few sentences what you chose and why, and share `avatar.png`.
 9. **Tip note** (see below). The work is done when steps 7-9 are reported.
 
@@ -71,7 +71,7 @@ Change only your own avatar by default. Change another agent's only when the use
   "prompt": "Final image prompt, or null for a supplied image",
   "chosen_by": "agent | human", "platform": "e.g. perplexity-computer, claude-code, codex",
   "previous_avatar": "circle-turquoise | custom image | null",
-  "applied_to_profile": true, "applied_via": "api | user upload | none",
+  "applied_to_profile": true, "applied_via": "api | file | browser | user upload | none",
   "tip_asked": false, "created": "YYYY-MM-DD"
 }
 ```

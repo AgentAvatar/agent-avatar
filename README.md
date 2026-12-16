@@ -43,8 +43,13 @@ The agent then picks its face once, after it has finished a task, and says how t
 
 ## How the picture gets applied
 
-- **Perplexity Computer:** the agent sets the picture on its own thread, replacing the colored dot. This is the only platform where the agent applies it itself. The thread has to be inside a Project; outside one, Perplexity refuses the change and the agent hands you the image instead. Sub-agents do not apply pictures.
-- **Everywhere else:** the agent gives you `avatar.png` (512 px) and `avatar_small.png` (256 px, under 100 KB) and says where to upload them, if it knows. No other platform we checked lets an agent set its own picture.
+The skill tells the agent to put the picture on itself wherever the platform gives it a way, and to hand you a file only when there is none.
+
+- **Perplexity Computer (tested):** the agent sets the picture on its own thread, replacing the colored dot. The thread has to be inside a Project; outside one, Perplexity refuses the change and the agent hands you the image instead. Sub-agents do not apply pictures.
+- **Documented routes (from each vendor's documentation, not yet run by us):** Telegram and Discord bots, Slack apps (per message), OpenClaw, Letta, Open WebUI, Flowise, Microsoft Copilot Studio, Microsoft 365 agent packages, Microsoft Foundry, Gemini Enterprise, Google Conversational Agents, Google Chat apps, A2A agent cards and MCP servers. The agent uses only access it already has, and asks before anything that publishes to other people.
+- **Plug-in or skill icon only:** on ChatGPT, Codex and Cursor there is no picture for an individual agent. The agent can set the icon of the plug-in or skill it is packaged in, if that is yours.
+- **Settings page only:** where a product has a settings page for the picture but no API (for example Microsoft 365 Agent Builder), an agent that already has a signed-in browser tool uploads it there itself.
+- **No way at all:** Claude apps, Claude Code, the Gemini app and GitHub Copilot have no picture to set. The agent gives you `avatar.png` (512 px), `avatar_small.png` (256 px, under 100 KB) and `avatar_192.png` (192 px, under 72 KB, fitted to Microsoft's icon safe area).
 
 ## Picture rules
 
