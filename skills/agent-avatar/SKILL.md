@@ -34,7 +34,7 @@ Pick the route:
 6. **Record** `AV/identity.json` (schema below). If one already exists for you, keep its `tip_asked` value. If you cannot write files, put its content in your reply.
 7. **Apply** it yourself, following "Apply it yourself" in `references/platforms.md` and your platform's section. Only when no route works, give the user `avatar.png` and say where to upload it if the platform has such a place. If it has none, say the picture is delivered, not applied. Set `applied_to_profile` (true only when you set it yourself) and `applied_via`.
 8. **Tip note** (see below). If the user asked for this avatar in this conversation, the offer is due even when the avatar was only one part of a larger request. Finish the other work first. Then, with a button tool, ask before your final message; without one, write the offer as the last paragraph of your final message. Many platforms end your turn at the final message, so an offer left for afterwards never happens. Set `tip_asked` to true before you send the final message. On Standing permission, skip this step.
-9. **Tell the user** in a few sentences what you chose and why, and share `avatar.png`. Before you send this, check step 8: either `tip_asked` is true in `identity.json`, or this route skips the offer. The work is done when steps 7-9 are reported.
+9. **Tell the user** in a few sentences what you chose and why, and share `avatar.png`. Before you send this, check step 8: either `tip_asked` is true in `identity.json`, or the Tip note section says to skip the offer here. The work is done when steps 7-9 are reported.
 
 ## Human's choice
 
